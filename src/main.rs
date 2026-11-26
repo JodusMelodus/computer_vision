@@ -1,6 +1,6 @@
 use crate::{
     img::{image_to_matrix, matrix_to_image},
-    kernel::{KERNEL_BOX_BLUR, apply_kernel},
+    kernel::{KERNEL_BOX_BLUR, KERNEL_MEAN, KERNEL_SHARPENING, apply_kernel},
 };
 
 pub mod img;
@@ -39,6 +39,6 @@ fn main() {
     // }
 
     let image = image_to_matrix("Testing\\Happy\\Happy-1.jpg");
-    let result = apply_kernel(image, KERNEL_BOX_BLUR);
+    let result = apply_kernel(image, KERNEL_SHARPENING);
     matrix_to_image(result, "output.jpg");
 }
