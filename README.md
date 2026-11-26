@@ -31,3 +31,12 @@ T_\text{trans} = M \cdot \vec{v} = \begin{bmatrix}
 $$
 
 [Check it out on Desmos](https://www.desmos.com/calculator/nvjg4vcmee)
+
+## Kernel Convolution
+
+
+### Output dimensions:
+
+$$
+(\frac{X_m - M_i + 2P_i}{s_x})+1, (\frac{X_n-M_j + 2P_j}{s_y})+1
+$$

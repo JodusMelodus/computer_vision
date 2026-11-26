@@ -5,7 +5,13 @@ use nokhwa::{
     utils::{CameraIndex, RequestedFormat, RequestedFormatType},
 };
 
+use crate::{
+    img::{image_to_matrix, matrix_to_image},
+    kernel::{KERNEL_SHARPEN, apply_kernel},
+};
+
 pub mod img;
+pub mod kernel;
 
 trait Color {
     const RED: u32 = 0xFFFF0000;
@@ -80,34 +86,38 @@ impl Buffer {
 }
 
 fn main() {
-    let format = RequestedFormat::new::<RgbFormat>(RequestedFormatType::AbsoluteHighestFrameRate);
-    let mut cam = Camera::new(CameraIndex::Index(0), format).unwrap();
-    cam.open_stream().unwrap();
+    // let format = RequestedFormat::new::<RgbFormat>(RequestedFormatType::AbsoluteHighestFrameRate);
+    // let mut cam = Camera::new(CameraIndex::Index(0), format).unwrap();
+    // cam.open_stream().unwrap();
 
-    let res = cam.resolution();
-    let (w, h) = (res.width() as usize, res.height() as usize);
+    // let res = cam.resolution();
+    // let (w, h) = (res.width() as usize, res.height() as usize);
 
-    let mut window = Window::new("cam", w, h, WindowOptions::default()).unwrap();
+    // let mut window = Window::new("cam", w, h, WindowOptions::default()).unwrap();
 
-    let mut buf = Buffer {
-        buffer: vec![0u32; w * h],
-        _height: h,
-        _width: w,
-    };
+    // let mut buf = Buffer {
+    //     buffer: vec![0u32; w * h],
+    //     _height: h,
+    //     _width: w,
+    // };
 
-    while window.is_open() && !window.is_key_down(Key::Escape) {
-        let frame = cam.frame().unwrap();
-        let rgb = frame.decode_image::<RgbFormat>().unwrap();
-        let raw = rgb.as_raw();
+    // while window.is_open() && !window.is_key_down(Key::Escape) {
+    //     let frame = cam.frame().unwrap();
+    //     let rgb = frame.decode_image::<RgbFormat>().unwrap();
+    //     let raw = rgb.as_raw();
 
-        for i in 0..w * h {
-            let (r, g, b) = (raw[i * 3], raw[i * 3 + 1], raw[i * 3 + 2]);
-            buf.buffer[i] = u32::from_rgb(r, g, b);
-        }
+    //     for i in 0..w * h {
+    //         let (r, g, b) = (raw[i * 3], raw[i * 3 + 1], raw[i * 3 + 2]);
+    //         buf.buffer[i] = u32::from_rgb(r, g, b);
+    //     }
 
-        buf.threshold();
-        buf.lr_avg();
+    //     buf.threshold();
+    //     buf.lr_avg();
 
-        window.update_with_buffer(&buf.buffer, w, h).unwrap();
-    }
+    //     window.update_with_buffer(&buf.buffer, w, h).unwrap();
+    // }
+
+    let image = image_to_matrix("Testing\\Happy\\Happy-1.jpg");
+    let result = apply_kernel(image, KERNEL_SHARPEN);
+    matrix_to_image(result, "output.jpg");
 }
