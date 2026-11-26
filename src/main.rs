@@ -1,9 +1,11 @@
-use minifb::{Key, KeyRepeat, Window, WindowOptions};
+use minifb::{Key, Window, WindowOptions};
 use nokhwa::{
     Camera,
     pixel_format::RgbFormat,
     utils::{CameraIndex, RequestedFormat, RequestedFormatType},
 };
+
+pub mod img;
 
 trait Color {
     const RED: u32 = 0xFFFF0000;
