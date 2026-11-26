@@ -6,6 +6,12 @@ pub const KERNEL_SHARPEN: Matrix3<f32> = Matrix3::from_array_storage(nalgebra::A
     [0.0, -1.0, 0.0],
 ]));
 
+pub const KERNEL_BOX_BLUR: Matrix3<f32> = Matrix3::from_array_storage(nalgebra::ArrayStorage([
+    [1.0 / 9.0, 1.0 / 9.0, 1.0 / 9.0],
+    [1.0 / 9.0, 1.0 / 9.0, 1.0 / 9.0],
+    [1.0 / 9.0, 1.0 / 9.0, 1.0 / 9.0],
+]));
+
 pub fn pad_matrix(matrix: DMatrix<f32>, padding: (usize, usize)) -> DMatrix<f32> {
     let (c, r) = matrix.shape();
     matrix
