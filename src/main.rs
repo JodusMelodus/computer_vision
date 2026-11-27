@@ -1,12 +1,12 @@
 use crate::{
-    img::{image_to_matrix, matrix_to_image},
-    kernel::{
+    img::{image_to_matrix, matrix_to_image}, kernel::{
         KERNEL_BOX_BLUR, KERNEL_MEAN, KERNEL_SHARPENING, KERNEL_SOBEL, apply_kernel, edge_detection,
-    },
+    }, threshold::Threshold,
 };
 
 pub mod img;
 pub mod kernel;
+pub mod threshold;
 
 fn main() {
     // let format = RequestedFormat::new::<RgbFormat>(RequestedFormatType::AbsoluteHighestFrameRate);
@@ -40,7 +40,7 @@ fn main() {
     //     window.update_with_buffer(&buf.buffer, w, h).unwrap();
     // }
 
-    let image = image_to_matrix("Testing\\Happy\\Happy-1.jpg");
-    let result = edge_detection(image);
-    matrix_to_image(result, "output.jpg");
+    let mut image = image_to_matrix("sudokudemo.png");
+    image.threshold_binary(80.0, 255.0);
+    matrix_to_image(image, "output.jpg");
 }
